@@ -24,15 +24,33 @@ tags:
 
 breadberryでは、使うマイコン基板と作りたいものを文章で伝えると、Geminiが回路や部品表、マイコン用のコードを生成します。配線画面では、ジャンパ線をどの穴からどの穴へつなぐかを、穴番号付きの3Dアニメーションで1本ずつ確認できます。部品の購入候補も調べられます。Web Serialに対応した環境では、生成したコードをブラウザからマイコンに転送できます。[作品紹介](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5/projects/f32cf241ab6f98)
 
-## AIが設計し、検査の指摘を受けて作り直します
+## 第4回の受賞作にも共通した、操作のしやすさ
 
-設計の中心にあるのは、部品の端子同士をどうつなぐかを記録した「ネットリスト」です。Geminiが作ったネットリストをプログラムで検査し、電源とGNDの接続や未接続のピンなどを確認します。別のAIモデルでも補助レビューを行い、不備が見つかれば、具体的な指摘を添えてGeminiに再設計させます。処理が検査中なのか、指摘を受けて再生成しているのかは、画面で確認できます。[開発記事](https://zenn.dev/kn12abc/articles/a6627f04ca2708)
+第4回の最優秀賞 **Anatom-AI** は、自然言語で見たい臓器を伝えると、3D人体解剖図がその場で切り替わります。たとえば膵臓の位置を尋ねると、周囲の臓器を透過して位置関係を確認できます。講評では、学習者が複雑な画面操作に時間をかけず、立体的な構造の理解に集中できる点が評価されました。breadberryも、チャットを要望の入口にして、結果を確認しながら作業する場として3D画面を用意しています。利用者は配線の説明を頭の中で組み立て直す手間を減らし、画面上の部品や穴番号を手元のブレッドボードと見比べられます。[第4回の講評](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol4?tab=projects)・[Google CloudによるAnatom-AIの紹介](https://cloud.google.com/blog/ja/products/ai-machine-learning/a-team-of-doctors-using-natural-language-to-navigate-a-3d-human-anatomy-atlas?hl=ja)
 
-検査を通った一つの回路データから部品表、接続図、3Dの配線手順を生成します。部品表に載っている部品と接続図に書かれたつながりを、そのまま組み立て画面にも反映できます。[作品紹介](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5/projects/f32cf241ab6f98)
+同じ第4回の優秀賞 **BrickQuest** は、手元のブロックで作れるものを提案し、3Dビューアでブロックを積む順番を一工程ずつ確認できます。breadberryでジャンパ線を1本ずつ案内するのと同じく、完成形と途中の状態を見比べながら、次に手を動かす場所を判断できます。BrickQuestでは物理エンジンによる自動検証と改善ループも講評で取り上げられました。題材によって検査するルールは変わりますが、現実に組み立てられるように生成結果を検査し、その結果を人が追える手順に落とし込む設計は両作品に共通しています。[第4回の講評](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol4?tab=projects)・[BrickQuestの開発記事](https://zenn.dev/parklab/articles/33f9058ea00231)
+
+## 今回の3つの審査基準とbreadberryの設計
+
+大会テーマは「作るから使えるへ」です。公式の審査基準は、**課題の新規性と解決策の有効性**、**自律性・エージェントらしさ**、**実装品質と拡張性**の3つでした。公開講評でbreadberryについて明示されたのは、3Dを使って初心者が実際に組み立てられるところまで支援した点です。以下では、開発時の工夫をこの3つの基準に照らして振り返ります。[公式の審査基準](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5#rule)・[第5回の講評](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5?tab=projects)
+
+### 課題の新規性と解決策の有効性
+
+着目したのは、作りたいものを思いついてから、手元のブレッドボードに最初の1本を挿すまでの間にあるつまずきです。回路図の読み方に加え、実物の部品の向きや、どの穴同士をつなぐかを判断する必要があります。部品選びと設計から、穴番号の付いた配線手順までを一つの画面でたどれるようにし、初心者が作業を進められる形にしました。[作品紹介](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5/projects/f32cf241ab6f98)
+
+### 自律性・エージェントらしさ
+
+Geminiには、部品の端子同士のつながりを記録した「ネットリスト」を構造化データで生成させます。アプリ側でデータ形式と接続規則を検査し、電源とGNDの接続や未接続のピンなどを確認します。別のAIモデルによる補助レビューも行い、問題が見つかれば具体的な指摘を添えて、最大3回まで再生成します。この**自己修復ループ**では、検査結果によって次の処理が変わります。検査中か、指摘を受けて再生成中かは画面で確認でき、開発側では各工程をCloud Traceで追えます。[breadberryの開発記事](https://zenn.dev/kn12abc/articles/a6627f04ca2708)
+
+セキュリティ面では、**Model Armor**で利用者の入力とモデルの生成結果を検査します。たとえば、利用者の指示に紛れ込んだ、AIに本来の指示を無視させようとするプロンプトインジェクションを検出するためです。Model ArmorはAIとのやり取りを検査し、接続検査と自己修復ループは回路データの品質を管理します。両方を組み込むことで、エージェントに設計を任せながら、何を確認し、どう再試行するかをアプリ側で管理できるようにしました。[breadberryの開発記事](https://zenn.dev/kn12abc/articles/a6627f04ca2708)・[Google CloudのModel Armorドキュメント](https://docs.cloud.google.com/model-armor/overview)
+
+### 実装品質と拡張性
+
+検査を通った一つの回路データから、部品表、接続図、3Dの配線手順を作ります。同じ定義を参照することで、部品表と実際の組み立て画面で部品や接続先が食い違いにくくなります。生成、検査、描画を分け、部品の追加は共通の部品カタログと3Dモデルの対応表で扱えるようにしています。[breadberryの開発記事](https://zenn.dev/kn12abc/articles/a6627f04ca2708)
 
 ## 受賞作から見えた、評価される傾向
 
-大会のテーマは「作るから使えるへ」です。公式の審査基準には、課題の新規性と解決策の有効性、自律性・エージェントらしさ、実装品質と拡張性の3項目がありました。ここでは、最優秀賞と優秀賞3作品について公開された講評をもとに、審査員がどんな設計に着目したのかを振り返ります。[公式の審査基準](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5#rule)・[審査員コメント](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5?tab=projects)
+第5回の最優秀賞と優秀賞3作品の講評を読み比べると、利用者がどこで手を止めるのか、AIにどの工程を任せるのか、出来上がったものをどう届けるのかに、それぞれの工夫がありました。[第5回の講評](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5?tab=projects)
 
 ### つまずく工程を特定し、使える成果物までつなげます
 
@@ -53,3 +71,19 @@ Hachi Atelierの開発者は、最終ピッチ前に、指定した高さと出�
 優秀賞のうちラジオは、家族や友人が毎日のお題に短い音声で答えると、それらを聞き手ごとのラジオ番組にまとめて届けます。家族全員が同じ時間に集まる必要がなく、聞き手は自分のペースで番組を楽しめます。講評では、放送局の仕事を複数のエージェントに分担させた技術に加え、身近なラジオの形式で家族のつながりを支えるという着眼点が取り上げられました。[審査員コメント](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5?tab=projects)・[うちラジオの作品紹介](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5/projects/03bfc4763ef90b)
 
 4作品の講評を読み比べて印象に残ったのは、AIを使った後に、人が何をできるようになるかが具体的だったことです。breadberryでいえば、生成した回路を眺めていた人が、3Dの手順を見て、手元のブレッドボードに次の1本を挿せるようになります。その一歩まで形にしたことが、今回の大会テーマに沿った評価につながったと受け止めています。
+
+## 会場の渋谷ストリームとGoogleの社食
+
+最終ピッチの会場は、渋谷ストリームにあるGoogleのオフィスでした。当日は社食で昼食もいただきました。窓際の席からは渋谷の街並みを見渡せます。写真はそのときの食事と窓からの眺めです。[イベント案内](https://connpass.com/event/410653/)
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem' }}>
+  <img src="/posts/breadberry-hackathon-award/google-cafeteria-lunch.webp" alt="Googleの社食でいただいたスープと料理" width={1152} height={1536} loading="lazy" />
+  <img src="/posts/breadberry-hackathon-award/google-cafeteria-window.webp" alt="Googleの社食の窓際の席から見た渋谷の街並み" width={1152} height={1536} loading="lazy" />
+</div>
+
+会場へ向かう途中には、Googleの案内表示と、窓越しに見えた渋谷の建物も撮りました。
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem' }}>
+  <img src="/posts/breadberry-hackathon-award/google-office-sign.webp" alt="渋谷ストリームのGoogleオフィスへの案内表示" width={1152} height={1536} loading="lazy" />
+  <img src="/posts/breadberry-hackathon-award/shibuya-street-view.webp" alt="窓越しに見た渋谷の高層ビルと街並み" width={1152} height={1536} loading="lazy" />
+</div>
