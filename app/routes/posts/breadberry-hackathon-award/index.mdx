@@ -10,22 +10,42 @@ tags:
   - 生成AI
 ---
 
-2026年12月1日、渋谷ストリームで開かれた「Agentic AI 文化祭」で、電子工作を支援するAIエージェント「breadberry」が、第5回 Agentic AI Hackathon with Google Cloudの最優秀賞を受賞した。Zennが主催し、グーグル・クラウド・ジャパンが協賛した同大会では、8組のファイナリストが最終ピッチに登壇した。[公式の審査結果](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5?tab=projects)
+2026年12月1日、渋谷ストリームで開かれた「Agentic AI 文化祭」で、開発した電子工作向けAIエージェント **breadberry** が、第5回 Agentic AI Hackathon with Google Cloudの**最優秀賞**を受賞しました。Zennが主催し、グーグル・クラウド・ジャパンが協賛した今大会には229件の応募があり、8組が最終ピッチに登壇しました。[公式の審査結果](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5?tab=projects)
 
 {/* <!--more--> */}
 
 ## 「LEDを点滅させたい」から、ジャンパ線を挿すところまで
 
-たとえば、Raspberry Pi PicoでLEDを1秒ごとに点滅させたいとする。初めて電子工作に取り組む人にとっては、抵抗をどう選ぶか、LEDをどちら向きに挿すか、基板のどのピンとブレッドボードのどの穴をつなぐか、一つひとつが調べものになる。回路図が手元にあっても、その図を見ながら部品を実際に並べて配線するには、もう一段の理解が要る。
+たとえば、Raspberry Pi PicoでLEDを1秒ごとに点滅させたいとします。初めて電子工作に取り組むときは、抵抗をどう選ぶか、LEDをどちら向きに挿すか、基板のどのピンをブレッドボードのどの穴につなぐか、一つひとつが調べものになります。回路図が手元にあっても、それを見ながら部品を並べて配線するところで手が止まることがあります。
 
-breadberryでは、使うマイコン基板と作りたいものを文章で伝えると、Geminiが回路や部品表、マイコン用のコードを生成する。配線画面には3Dのブレッドボードが表示され、ジャンパ線をどの穴からどの穴へつなぐかを、穴番号付きのアニメーションで1本ずつ確認できる。部品の購入候補も確認でき、生成したコードはWeb Serialに対応した環境でブラウザからマイコンに転送できる。[作品紹介](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5/projects/f32cf241ab6f98)
+breadberryでは、使うマイコン基板と作りたいものを文章で伝えると、Geminiが回路や部品表、マイコン用のコードを生成します。配線画面では、ジャンパ線をどの穴からどの穴へつなぐかを、穴番号付きの3Dアニメーションで1本ずつ確認できます。部品の購入候補も調べられます。Web Serialに対応した環境では、生成したコードをブラウザからマイコンに転送できます。[作品紹介](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5/projects/f32cf241ab6f98)
 
-## AIが設計し、検査の指摘を受けて作り直す
+## AIが設計し、検査の指摘を受けて作り直します
 
-設計の中心にあるのは、部品の端子同士をどうつなぐかを記録した「ネットリスト」だ。Geminiが作ったネットリストをプログラムで検査し、電源とGNDの接続や未接続のピンなどを確認する。別のAIモデルによる補助レビューも行い、不備が見つかれば、その指摘を添えてGeminiに設計をやり直させる。
+設計の中心にあるのは、部品の端子同士をどうつなぐかを記録した「ネットリスト」です。Geminiが作ったネットリストをプログラムで検査し、電源とGNDの接続や未接続のピンなどを確認します。別のAIモデルでも補助レビューを行い、不備が見つかれば、具体的な指摘を添えてGeminiに再設計させます。処理が検査中なのか、指摘を受けて再生成しているのかは、画面で確認できます。[開発記事](https://zenn.dev/kn12abc/articles/a6627f04ca2708)
 
-検査を通った回路データをもとに、部品表、接続図、3Dの配線手順を生成する。同じデータを使うことで、部品表に載っている部品や接続図の内容を、組み立て画面にも一貫して反映できる。[開発記事](https://zenn.dev/kn12abc/articles/a6627f04ca2708)
+検査を通った一つの回路データから部品表、接続図、3Dの配線手順を生成します。部品表に載っている部品と接続図に書かれたつながりを、そのまま組み立て画面にも反映できます。[作品紹介](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5/projects/f32cf241ab6f98)
 
-## 審査員が評価したのは、初めての人が組み立てまで進めること
+## 受賞作から見えた、評価される傾向
 
-大会のテーマは「作るから使えるへ」。Zennが公開した審査員コメントの要約では、3Dモデルを活用し、電子工作が初めての人でも実際に作りきれるところまで支援した点が評価された。作りたいものを文章で入力した人が、画面を見ながら手元のブレッドボードで次の1本を挿せる。breadberryが回路設計と実際の組み立てをどうつないだのかが、そこに表れている。[審査員コメント](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5?tab=projects)
+大会のテーマは「作るから使えるへ」です。公式の審査基準には、課題の新規性と解決策の有効性、自律性・エージェントらしさ、実装品質と拡張性の3項目がありました。ここでは、最優秀賞と優秀賞3作品について公開された講評をもとに、審査員がどんな設計に着目したのかを振り返ります。[公式の審査基準](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5#rule)・[審査員コメント](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5?tab=projects)
+
+### つまずく工程を特定し、使える成果物までつなげます
+
+breadberryで審査員が取り上げたのは、3Dの配線案内によって、初心者が手元の部品で実際に組み立てを進められることです。回路図を渡すだけでは、ブレッドボードの穴を利用者が自分で割り出す必要があります。その判断を配線手順に落とし込むことで、設計結果を手元の作業に使えるようにしました。
+
+優秀賞のHachi Atelierも、3DプリンターがあってもCADで欲しい鉢を設計するのが難しい、という具体的な工程に取り組んでいます。植物の写真と利用者が選んだ案をもとに、印刷できる3Dデータまで出力します。電子工作と鉢づくりで題材は違いますが、専門知識が必要な一工程を支援することで、利用者が自分の欲しいものを形にできる点は共通しています。[審査員コメント](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5?tab=projects)・[Hachi Atelierの作品紹介](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5/projects/e3d5d652ee4f05)
+
+### AIが直せる範囲と、人が手を加えられる場所を設計します
+
+Hachi Atelierでは、壁の厚さや張り出しの角度などを検査し、問題があればエージェントが設計を修正します。講評では、排水穴や模様などを独立した要素として扱い、設計を組み立てる仕組みにも言及がありました。breadberryでも、回路の接続規則をプログラムで確認し、結果に応じてエージェントが再設計します。何を検査し、失敗時に何を直すかが具体的だと、実際の作業に使える成果物に近づけられます。[審査員コメント](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5?tab=projects)・[Hachi Atelierの作品紹介](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5/projects/e3d5d652ee4f05)
+
+Hachi Atelierの開発者は、最終ピッチ前に、指定した高さと出力された鉢の高さがずれていたことや、生成の待ち時間について指摘を受けたと振り返っています。仕様どおりに使えるか、利用者が待てる時間で出力できるかという、実際に操作して初めて分かる点まで見られていた例です。[Hachi Atelier開発者の受賞記事](https://note.com/katsunori04/n/n512fd1643172)
+
+優秀賞のVibeScoreでは、人とAIが同じ五線譜を見ながら曲を作ります。生成した曲を聴いて、自然言語で変更を頼んだり、人が五線譜上で手直ししたりできます。審査員は、AIの処理を利用者から見える形にしようとした発想に注目し、MIDIで既存の作曲ツールにつなぐ余地にも触れています。生成結果が読める形式で手元に残り、そこから利用者が作業を続けられるところに、この作品の価値があります。[審査員コメント](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5?tab=projects)・[VibeScoreの作品紹介](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5/projects/62333f6fba78ce)
+
+### 利用者の生活に合った形で届けます
+
+優秀賞のうちラジオは、家族や友人が毎日のお題に短い音声で答えると、それらを聞き手ごとのラジオ番組にまとめて届けます。家族全員が同じ時間に集まる必要がなく、聞き手は自分のペースで番組を楽しめます。講評では、放送局の仕事を複数のエージェントに分担させた技術に加え、身近なラジオの形式で家族のつながりを支えるという着眼点が取り上げられました。[審査員コメント](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5?tab=projects)・[うちラジオの作品紹介](https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5/projects/03bfc4763ef90b)
+
+4作品の講評を読み比べて印象に残ったのは、AIを使った後に、人が何をできるようになるかが具体的だったことです。breadberryでいえば、生成した回路を眺めていた人が、3Dの手順を見て、手元のブレッドボードに次の1本を挿せるようになります。その一歩まで形にしたことが、今回の大会テーマに沿った評価につながったと受け止めています。
