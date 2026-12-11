@@ -1,5 +1,5 @@
 name: Lint
-on: [ pull_request ]
+on: [pull_request]
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -12,6 +12,6 @@ jobs:
       - name: Setup Biome
         uses: biomejs/setup-biome@v2
         with:
-          version: latest
+          version: 2.5.14
       - name: Run Biome
         run: biome ci .

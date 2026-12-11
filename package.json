@@ -15,11 +15,11 @@
   },
   "private": true,
   "dependencies": {
-    "@formkit/tempo": "^1.0.0",
-    "hono": "^4.13.5",
+    "@formkit/tempo": "^1.1.0",
+    "hono": "^4.13.16",
     "honox": "^0.1.55",
-    "react": "^19.2.5",
-    "react-dom": "^19.2.5",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
     "react-icons": "^5.6.0",
     "rehype-mermaid": "^3.0.0",
     "rehype-slug": "^6.0.0",
@@ -27,7 +27,7 @@
     "vite-plugin-require": "^1.2.17"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.11",
+    "@biomejs/biome": "2.5.14",
     "@cloudflare/workers-types": "^4.20260413.1",
     "@hono/vite-cloudflare-pages": "^0.4.3",
     "@hono/vite-ssg": "0.3.3",
@@ -36,25 +36,25 @@
     "@originjs/vite-plugin-commonjs": "^1.0.3",
     "@playwright/test": "1.59.1",
     "@tailwindcss/postcss": "^4.2.2",
-    "@tailwindcss/vite": "^4.2.2",
-    "@types/mdx": "^2.0.13",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/mdx": "^2.0.14",
     "@types/mdx-js__react": "2.0.0",
-    "@types/react": "^19.2.14",
+    "@types/react": "^19.3.0",
     "@types/react-dom": "^19.2.3",
-    "autoprefixer": "^10.5.0",
-    "postcss": "^8.5.23",
+    "autoprefixer": "^10.6.1",
+    "postcss": "^8.5.28",
     "recma-export-filepath": "^1.2.0",
     "rehype-highlight": "^7.0.2",
     "rehype-mdx-code-props": "^3.0.1",
     "rehype-mdx-import-media": "^1.4.0",
     "remark-frontmatter": "^5.0.0",
-    "remark-mdx-frontmatter": "^5.2.0",
+    "remark-mdx-frontmatter": "^6.0.0",
     "shadcn-ui": "^0.9.5",
     "tailwindcss": "^4.2.2",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^6.0.2",
-    "vite": "^6.4.3",
-    "vite-plugin-static-copy": "^3.4.0",
+    "vite": "^6.4.5",
+    "vite-plugin-static-copy": "^4.1.1",
     "wrangler": "^4.82.2"
   },
   "pnpm": {
@@ -68,9 +68,11 @@
       "esbuild": "^0.28.1",
       "miniflare>sharp": "^0.35.4",
       "miniflare>undici": "^7.29.0",
-      "miniflare>ws": "^8.21.0",
-      "remark-mdx-frontmatter>toml": "^4.2.0"
+      "miniflare>ws": "^8.21.0"
     }
   },
-  "packageManager": "pnpm@10.34.5"
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": "^22.0.0 || >=24.0.0"
+  }
 }
