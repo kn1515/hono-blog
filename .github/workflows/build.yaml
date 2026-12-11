@@ -39,6 +39,8 @@ jobs:
 
       - name: Build blog
         run: pnpm run build
+      - name: Smoke test blog pages and interactions
+        run: pnpm exec playwright test __test__/top-page.test.ts __test__/post-detail.test.ts __test__/code-copy.test.ts --workers=2 --reporter=line
       - name: Deploy
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         id: deploy
