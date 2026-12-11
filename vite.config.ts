@@ -85,7 +85,7 @@ export default defineConfig(({ mode }) => {
       alias: {
         '@': path.resolve(__dirname, './app'),
       },
-      builtins: [],
+      builtins: [/^node:/],
     },
     build: {
       target: buildTarget,

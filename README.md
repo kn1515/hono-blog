@@ -4,7 +4,7 @@ Hono / Honox + Vite で構築したブログ用プロジェクトです。Cloudf
 
 ## 必要環境
 
-- Node.js
+- Node.js 22.x または 24 以降
 - pnpm
 - Cloudflare アカウント（Pages / API トークン用）
 
