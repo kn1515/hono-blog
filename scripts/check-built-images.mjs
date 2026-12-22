@@ -12,13 +12,29 @@ const missing = []
 const images = new Set()
 for (const page of pages) {
   // Ignore HTML strings inside inline scripts (e.g. the search overlay).
-  const html = (await readFile(path.join(dist, page), 'utf8')).replace(
-    /<script\b[^>]*>[\s\S]*?<\/script>/gi,
-    '',
+  const source = await readFile(path.join(dist, page), 'utf8')
+  const search = source.match(
+    /<script[^>]*id="search-posts-data"[^>]*>([\s\S]*?)<\/script>/i,
   )
+  const urls = search
+    ? JSON.parse(search[1])
+        .map(post => post.image)
+        .filter(Boolean)
+    : []
+  const html = source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
   for (const match of html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)) {
-    const url = new URL(match[1].replaceAll('&amp;', '&'), `${origin}/${page}`)
+    urls.push(match[1])
+  }
+  for (const src of urls) {
+    const url = new URL(src.replaceAll('&amp;', '&'), `${origin}/${page}`)
     if (url.origin !== origin) continue
+    if (!url.search || url.searchParams.has('v')) {
+      assert.match(
+        url.search,
+        /^\?v=[a-f0-9]{12}$/,
+        `${page}: unversioned image ${src}`,
+      )
+    }
     const file = path.join(dist, decodeURIComponent(url.pathname))
     images.add(url.pathname)
     const info = await stat(file).catch(() => null)
