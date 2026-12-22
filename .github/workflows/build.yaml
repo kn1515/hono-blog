@@ -39,6 +39,8 @@ jobs:
 
       - name: Build blog
         run: pnpm run build
+      - name: Check built image paths
+        run: pnpm run check:images
       - name: Smoke test blog pages and interactions
         run: pnpm exec playwright test __test__/top-page.test.ts __test__/post-detail.test.ts __test__/code-copy.test.ts --workers=2 --reporter=line
       - name: Deploy

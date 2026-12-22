@@ -8,7 +8,7 @@ import honox from 'honox/vite'
 import client from 'honox/vite/client'
 
 import recmaExportFilepath from 'recma-export-filepath'
-import { defineConfig, normalizePath } from 'vite'
+import { defineConfig } from 'vite'
 import { viteStaticCopy } from 'vite-plugin-static-copy'
 import { rehypePlugins, remarkPlugins } from './app/lib/mdx'
 
@@ -129,14 +129,8 @@ export default defineConfig(({ mode }) => {
               './app/routes/posts/**/*.webp',
             ],
             dest: 'posts',
-            rename: (_fileName, _fileExtension, fullPath) => {
-              const destPath = normalizePath(
-                path
-                  .relative(__dirname, fullPath)
-                  .replaceAll('app/routes/posts/', ''),
-              )
-              return destPath
-            },
+            // v4 preserves source directories; strip app/routes/posts only.
+            rename: { stripBase: 3 },
             overwrite: false,
           },
         ],
