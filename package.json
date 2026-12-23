@@ -18,7 +18,7 @@
   "dependencies": {
     "@formkit/tempo": "^1.1.0",
     "hono": "^4.13.16",
-    "honox": "^0.1.55",
+    "honox": "^0.1.64",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-icons": "^5.6.0",
